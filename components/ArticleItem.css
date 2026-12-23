@@ -1,0 +1,60 @@
+.article-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+.article-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+/* 제목은 두 줄까지만 보이고 넘치면 … */
+.article-item-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  max-height: 4rem;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
+  line-height: 2rem;
+  color: var(--gray-800);
+}
+.article-item-img {
+  flex-shrink: 0;
+  border: 1px solid var(--gray-100);
+  border-radius: 0.375rem;
+}
+.article-item-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-sm);
+  line-height: 1.5rem;
+}
+.article-item-nickname {
+  color: var(--gray-600);
+}
+.article-item-date {
+  color: var(--gray-400);
+}
+.article-item-like {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  font-size: var(--fs-base);
+  color: var(--gray-500);
+}
+
+/* 모바일: 제목 18px */
+@media (max-width: 743px) {
+  .article-item-title {
+    max-height: 3.25rem;
+    font-size: 1.125rem;
+    line-height: 1.625rem;
+  }
+}

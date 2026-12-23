@@ -1,0 +1,27 @@
+.all-articles-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.all-articles-write {
+  width: 5.5rem;
+  height: 2.625rem;
+}
+.all-articles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.status-text {
+  padding: 2rem 0;
+  text-align: center;
+  color: var(--gray-500);
+}
+
+/* 모바일: 제목과 목록 사이 16px */
+@media (max-width: 743px) {
+  .all-articles-header {
+    margin-bottom: 1rem;
+  }
+}

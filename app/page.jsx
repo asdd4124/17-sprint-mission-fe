@@ -1,7 +1,6 @@
+import { redirect } from "next/navigation";
+
+// 첫 화면(/)으로 들어오면 자유게시판으로 이동
 export default function Home() {
-  return (
-    <main className="page">
-      <h1 className="section-title">판다마켓 자유게시판</h1>
-    </main>
-  );
+  redirect("/community");
 }
