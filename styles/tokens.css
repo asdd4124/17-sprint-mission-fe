@@ -27,7 +27,7 @@
   --page: #fcfcfc; /* 페이지·카드 배경 */
   --white: #ffffff; /* GNB·기능 섹션 배경 */
 
-  /* 글자: 글꼴 1ea · 크기 7ea · 굵기 4ea */
+  /* 글자: 글꼴 1ea · 크기 8ea · 굵기 4ea */
   --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
   --fs-title: 2.5rem; /* 40px · Hero·기능·배너 제목 */
   --fs-desc: 1.5rem; /* 24px · 기능 설명 */
@@ -36,6 +36,7 @@
   --fs-base: 1rem; /* 16px · 로그인 버튼·Footer·입력창 */
   --fs-link: 0.9375rem; /* 15px · 회원가입 페이지 "로그인" 링크 */
   --fs-sm: 0.875rem; /* 14px · 아래 안내 문구 · 로그인 페이지 "회원가입" 링크 */
+  --fs-xs: 0.75rem; /* 12px · 댓글 닉네임·시간 */
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;

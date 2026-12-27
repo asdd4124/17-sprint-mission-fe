@@ -76,7 +76,7 @@
     padding-top: 1.5rem;
   }
   .article-detail-content {
-    margin-top: 1rem;
+    margin: 1rem 0 2.5rem;
     font-size: var(--fs-base);
   }
 }
@@ -96,5 +96,8 @@
   .article-detail-like-icon {
     width: 1.5rem;
     height: 1.5rem;
+  }
+  .article-detail-content {
+    margin-bottom: 2rem;
   }
 }
