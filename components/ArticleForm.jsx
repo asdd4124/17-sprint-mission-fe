@@ -4,17 +4,15 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import FormField from "@/components/FormField";
 import useArticleValidation from "@/hooks/useArticleValidation";
-import { createArticle } from "@/lib/api";
+import { createArticle, updateArticle } from "@/lib/api";
 import "./ArticleForm.css";
 
-const INITIAL_VALUES = {
-  title: "",
-  content: "",
-};
-
-// 게시글 등록 폼 (제목 · 내용)
-function ArticleForm() {
-  const [values, setValues] = useState(INITIAL_VALUES);
+// 게시글 등록·수정 폼 (article이 있으면 수정, 없으면 등록)
+function ArticleForm({ article }) {
+  const [values, setValues] = useState({
+    title: article ? article.title : "",
+    content: article ? article.content : "",
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState(null);
   const router = useRouter();
@@ -33,11 +31,14 @@ function ArticleForm() {
     setIsSubmitting(true);
     setError(null);
     try {
-      const article = await createArticle({
+      const data = {
         title: values.title.trim(),
         content: values.content.trim(),
-      });
-      router.push(`/community/${article.id}`); // 등록 성공 → 상세 페이지
+      };
+      const { id } = article
+        ? await updateArticle(article.id, data)
+        : await createArticle(data);
+      router.push(`/community/${id}`); // 성공 → 상세 페이지
     } catch (err) {
       setError(err);
       setIsSubmitting(false); // 실패했을 때만 버튼 다시 켜기 (이동 중 중복 등록 방지)
@@ -47,7 +48,9 @@ function ArticleForm() {
   return (
     <form onSubmit={handleSubmit}>
       <div className="article-form-header">
-        <h1 className="section-title">게시글 쓰기</h1>
+        <h1 className="section-title">
+          {article ? "게시글 수정" : "게시글 쓰기"}
+        </h1>
         <button
           className="btn-primary article-form-submit"
           type="submit"
