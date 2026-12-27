@@ -2,12 +2,17 @@ import Link from "next/link";
 import ArticleItem from "@/components/ArticleItem";
 import SearchForm from "@/components/SearchForm";
 import SortDropdown from "@/components/SortDropdown";
+import { ARTICLE_LIST_SIZE } from "@/constants/article";
 import { getArticles } from "@/lib/api";
 import "./AllArticles.css";
 
 // 게시글 목록 (서버에서 데이터를 가져와 화면까지 만들어 보내기)
 async function AllArticles({ orderBy, keyword }) {
-  const { list: articles } = await getArticles({ orderBy, keyword });
+  const { list: articles } = await getArticles({
+    pageSize: ARTICLE_LIST_SIZE,
+    orderBy,
+    keyword,
+  });
 
   return (
     <section>
