@@ -8,6 +8,11 @@
   width: 5.5rem;
   height: 2.625rem;
 }
+.all-articles-tools {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
 .all-articles-list {
   display: flex;
   flex-direction: column;
@@ -19,9 +24,24 @@
   color: var(--gray-500);
 }
 
-/* 모바일: 제목과 목록 사이 16px */
+/* 태블릿: 검색창 위 48px, 아래 40px */
+@media (max-width: 1199px) {
+  .all-articles-header {
+    margin-bottom: 3rem;
+  }
+  .all-articles-tools {
+    gap: 0.375rem;
+    margin-bottom: 2.5rem;
+  }
+}
+
+/* 모바일: 검색창 위아래 16px */
 @media (max-width: 743px) {
   .all-articles-header {
+    margin-bottom: 1rem;
+  }
+  .all-articles-tools {
+    gap: 0.8125rem;
     margin-bottom: 1rem;
   }
 }
