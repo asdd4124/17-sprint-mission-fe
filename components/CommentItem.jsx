@@ -60,12 +60,7 @@ function CommentItem({ articleId, comment, timeAgo }) {
 
   const writerInfo = (
     <div className="comment-item-writer">
-      <Image
-        src="/images/icons/ic_profile.svg"
-        alt=""
-        width={32}
-        height={32}
-      />
+      <Image src="/images/icons/ic_profile.svg" alt="" width={32} height={32} />
       <div>
         <p className="comment-item-nickname">{getNickname(id)}</p>
         <time className="comment-item-time" dateTime={createdAt}>

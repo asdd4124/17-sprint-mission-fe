@@ -27,6 +27,7 @@ function SortDropdown({ value }) {
         className="sort-dropdown-button"
         onClick={toggle}
         aria-label={`정렬: ${selectedOption.label}`}
+        aria-expanded={isOpen}
       >
         <span className="sort-dropdown-label">{selectedOption.label}</span>
         <Image

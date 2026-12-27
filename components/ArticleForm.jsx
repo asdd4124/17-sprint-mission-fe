@@ -62,7 +62,11 @@ function ArticleForm({ article }) {
         </button>
       </div>
 
-      {error && <p className="article-form-error">{error.message}</p>}
+      {error && (
+        <p className="article-form-error" role="alert">
+          {error.message}
+        </p>
+      )}
 
       <FormField
         label="*제목"

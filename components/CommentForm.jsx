@@ -43,7 +43,11 @@ function CommentForm({ articleId }) {
         onChange={handleChange}
         placeholder="댓글을 입력해주세요."
       />
-      {error && <p className="comment-form-error">{error.message}</p>}
+      {error && (
+        <p className="comment-form-error" role="alert">
+          {error.message}
+        </p>
+      )}
       <button
         className="btn-primary comment-form-submit"
         type="submit"
