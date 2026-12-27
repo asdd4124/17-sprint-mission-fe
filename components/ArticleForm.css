@@ -1,0 +1,32 @@
+.article-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+.article-form-header .section-title {
+  font-size: 1.25rem;
+}
+.article-form-submit {
+  width: 4.625rem;
+  height: 2.625rem;
+}
+.article-form-error {
+  margin-bottom: 1.5rem;
+  font-size: var(--fs-sm);
+  color: var(--red);
+}
+
+/* 태블릿: 등록 버튼을 피그마 위치에 맞게 8px 위로 */
+@media (max-width: 1199px) {
+  .article-form-header {
+    margin-top: -0.5rem;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 743px) {
+  .article-form-header {
+    margin: 0 0 1.5rem;
+  }
+}

@@ -59,6 +59,11 @@ button {
   font-weight: var(--fw-semibold);
 }
 
+.btn-primary:disabled {
+  background: var(--gray-400);
+  cursor: default;
+}
+
 /* 안내 문구 (빈 목록·없는 게시글·오류 공통) */
 .status-text {
   padding: 2rem 0;
