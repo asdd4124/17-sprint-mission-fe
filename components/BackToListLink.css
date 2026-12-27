@@ -1,0 +1,8 @@
+.back-to-list-link {
+  gap: 0.5rem;
+  width: 15rem;
+  height: 3rem;
+  margin: 0 auto;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-label);
+}

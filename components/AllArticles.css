@@ -18,11 +18,6 @@
   flex-direction: column;
   gap: 1.5rem;
 }
-.status-text {
-  padding: 2rem 0;
-  text-align: center;
-  color: var(--gray-500);
-}
 
 /* 태블릿: 검색창 위 48px, 아래 40px */
 @media (max-width: 1199px) {

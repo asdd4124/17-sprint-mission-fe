@@ -1,0 +1,95 @@
+/* 상세 페이지는 제목 위 여백이 목록보다 8px 넓음 */
+.article-detail-page {
+  padding-top: 2rem;
+}
+.article-detail-header {
+  padding-bottom: 0.9375rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+.article-detail-title {
+  overflow-wrap: anywhere;
+  font-size: 1.25rem;
+  font-weight: var(--fw-bold);
+  line-height: 2rem;
+  color: var(--gray-800);
+}
+.article-detail-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.article-detail-writer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-sm);
+  line-height: 1.5rem;
+}
+.article-detail-nickname {
+  color: var(--gray-600);
+}
+.article-detail-date {
+  color: var(--gray-400);
+}
+.article-detail-like {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 2.5rem;
+  margin-left: 3rem;
+  padding: 0 0.6875rem;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  color: var(--gray-500);
+}
+/* 날짜와 좋아요 사이 세로줄 (양쪽 32px) */
+.article-detail-like::before {
+  content: "";
+  position: absolute;
+  left: calc(-2rem - 1px);
+  width: 1px;
+  height: 2.125rem;
+  background: var(--gray-200);
+}
+/* 본문은 입력한 줄바꿈 그대로 보여 주기 */
+.article-detail-content {
+  margin: 1.5rem 0 2rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-label);
+  line-height: 1.625rem;
+  color: var(--gray-800);
+}
+
+/* 태블릿·모바일: 제목 위 여백 24px, 본문 16px */
+@media (max-width: 1199px) {
+  .article-detail-page {
+    padding-top: 1.5rem;
+  }
+  .article-detail-content {
+    margin-top: 1rem;
+    font-size: var(--fs-base);
+  }
+}
+
+/* 모바일: 세로줄 양쪽 16px, 좋아요 버튼 32px */
+@media (max-width: 743px) {
+  .article-detail-writer {
+    gap: 0.1875rem;
+  }
+  .article-detail-like {
+    height: 2rem;
+    margin-left: 1rem;
+  }
+  .article-detail-like::before {
+    left: calc(-1rem - 1px);
+  }
+  .article-detail-like-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
