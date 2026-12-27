@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
 import { ORDER_BY } from "@/constants/article";
+import useDropdown from "@/hooks/useDropdown";
 import useUpdateQuery from "@/hooks/useUpdateQuery";
 import "./SortDropdown.css";
 
@@ -10,36 +10,14 @@ const SORT_OPTIONS = [{ value: ORDER_BY.RECENT, label: "최신순" }];
 
 // 정렬 메뉴 (고르면 주소의 orderBy를 바꾸기)
 function SortDropdown({ value }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef(null);
+  const { isOpen, dropdownRef, toggle, close } = useDropdown();
   const updateQuery = useUpdateQuery();
 
   const selectedOption = SORT_OPTIONS.find((option) => option.value === value);
 
-  // 메뉴가 열려 있을 때 바깥을 누르면 닫기
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleClickOutside = (event) => {
-      if (!dropdownRef.current.contains(event.target)) {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [isOpen]);
-
-  const handleToggle = () => {
-    setIsOpen((prev) => !prev);
-  };
-
   const handleSelect = (nextValue) => {
     updateQuery("orderBy", nextValue);
-    setIsOpen(false);
+    close();
   };
 
   return (
@@ -47,7 +25,7 @@ function SortDropdown({ value }) {
       <button
         type="button"
         className="sort-dropdown-button"
-        onClick={handleToggle}
+        onClick={toggle}
         aria-label={`정렬: ${selectedOption.label}`}
       >
         <span className="sort-dropdown-label">{selectedOption.label}</span>
