@@ -1,0 +1,34 @@
+.best-articles {
+  margin-bottom: 2.5rem;
+}
+.best-articles-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* 태블릿: 2개만 보이기 */
+@media (max-width: 1199px) {
+  .best-articles {
+    margin-bottom: 1.5rem;
+  }
+  .best-articles-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .best-articles-list li:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+/* 모바일: 1개만 보이기 */
+@media (max-width: 743px) {
+  .best-articles-list {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1rem;
+  }
+  .best-articles-list li:nth-child(n + 2) {
+    display: none;
+  }
+}

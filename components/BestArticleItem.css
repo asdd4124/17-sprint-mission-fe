@@ -1,0 +1,84 @@
+.best-article-item {
+  display: flex;
+  flex-direction: column;
+  height: 10.5625rem;
+  padding: 0 1.5rem 0.5625rem;
+  border-radius: var(--radius-sm);
+  background: var(--gray-50);
+}
+.best-article-item-badge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  width: 6.375rem;
+  height: 1.875rem;
+  border-radius: 0 0 1rem 1rem;
+  background: var(--blue);
+  color: var(--white);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+}
+.best-article-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+/* 제목은 두 줄까지만 보이고 넘치면 … */
+.best-article-item-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  max-height: 4rem;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
+  line-height: 2rem;
+  color: var(--gray-800);
+}
+.best-article-item-img {
+  flex-shrink: 0;
+  border: 1px solid var(--gray-200);
+  border-radius: 0.375rem;
+}
+/* 카드 맨 아래에 붙이기 */
+.best-article-item-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  font-size: var(--fs-sm);
+  line-height: 1.5rem;
+}
+.best-article-item-nickname {
+  color: var(--gray-600);
+}
+.best-article-item-like {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--gray-500);
+}
+.best-article-item-date {
+  margin-left: auto;
+  color: var(--gray-400);
+}
+
+/* 태블릿·모바일: 카드가 더 높고 제목은 18px 세 줄까지 */
+@media (max-width: 1199px) {
+  .best-article-item {
+    height: 12.375rem;
+    padding-bottom: 1rem;
+  }
+  .best-article-item-top {
+    gap: 2.5rem;
+  }
+  .best-article-item-title {
+    -webkit-line-clamp: 3;
+    max-height: 4.875rem;
+    font-size: 1.125rem;
+    line-height: 1.625rem;
+  }
+}
