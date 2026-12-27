@@ -38,7 +38,9 @@ function ArticleForm({ article }) {
       const { id } = article
         ? await updateArticle(article.id, data)
         : await createArticle(data);
-      router.push(`/community/${id}`); // 성공 → 상세 페이지
+      // 상세 페이지로 이동 (replace: 뒤로 가기로 다 쓴 폼에 돌아오지 않게)
+      router.replace(`/community/${id}`);
+      router.refresh(); // 뒤로 가도 목록에 새 내용이 보이게
     } catch (err) {
       setError(err);
       setIsSubmitting(false); // 실패했을 때만 버튼 다시 켜기 (이동 중 중복 등록 방지)
