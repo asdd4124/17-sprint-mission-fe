@@ -1,34 +1,177 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 판다마켓 자유게시판 (Sprint Mission 7)
 
-## Getting Started
+코드잇 풀스택 17기 스프린트 미션 7입니다.
+Next.js로 **자유게시판**(게시글 목록·상세·등록·수정·삭제, 댓글)을 만들고, 미션 6에서 직접 만든 **게시글·댓글 API**와 연결했습니다.
 
-First, run the development server:
+## 실행 방법
+
+Node.js 22.18 이상과 [미션 6 백엔드](https://github.com/asdd4124/17-sprint-mission-be/tree/node-%EC%9E%A5%EC%9D%80%EC%A7%84)가 필요합니다.
+
+1. 백엔드 저장소의 README 순서대로 DB를 준비하고 서버를 켭니다. 터미널에 `서버 실행 중: http://localhost:4000`이 나오면 준비가 끝난 것입니다.
+2. 이 저장소에서 아래 명령어를 실행합니다.
 
 ```bash
+npm install
+cp .env.example .env
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+브라우저에서 `http://localhost:3000`으로 접속하면 자유게시판(`/community`)으로 이동합니다.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- 백엔드 `.env`의 `PORT`는 `4000`, `CORS_ORIGIN`에는 `http://localhost:3000`이 들어 있어야 합니다. 백엔드의 `.env.example`에 같은 값이 적혀 있습니다.
 
-## Learn More
+| 명령어          | 하는 일                           |
+| --------------- | --------------------------------- |
+| `npm run dev`   | 개발 서버 실행                    |
+| `npm run build` | 배포용 파일 만들기 (`.next` 폴더) |
+| `npm run start` | 만든 배포용 파일로 서버 실행      |
+| `npm run lint`  | ESLint 검사                       |
 
-To learn more about Next.js, take a look at the following resources:
+### 환경 변수
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| 이름                  | 설명                                                            |
+| --------------------- | --------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL` | 백엔드 API 주소 (끝에 `/` 없이). 개발은 `http://localhost:4000` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- 등록·수정·삭제는 브라우저에서 바로 요청하므로, 브라우저에서도 읽을 수 있도록 이름을 `NEXT_PUBLIC_`으로 시작했습니다.
 
-## Deploy on Vercel
+## 기술 스택
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Next.js 16 (App Router) + React 19
+- JavaScript
+- CSS (컴포넌트별 CSS 파일, 디자인 토큰 `tokens.css`)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 페이지
+
+| 주소                   | 페이지                            |
+| ---------------------- | --------------------------------- |
+| `/`                    | `/community`로 이동               |
+| `/community`           | 자유게시판 (베스트 게시글 + 목록) |
+| `/community/new`       | 게시글 등록                       |
+| `/community/[id]`      | 게시글 상세 (댓글 포함)           |
+| `/community/[id]/edit` | 게시글 수정                       |
+
+- 검색어와 정렬은 주소에 담습니다. 예: `/community?keyword=택배&orderBy=recent`
+
+## 구현 기능
+
+### 기본 요구사항
+
+**자유게시판 페이지**
+
+- [x] 드롭다운으로 "최신순" 정렬
+- [x] 게시글 목록 조회 (`GET /articles`)
+- [x] 제목에 검색어가 일부 포함된 게시글 검색
+  - 미션 6 요구사항에 맞춰 만든 API라서 내용에 포함된 단어도 함께 검색됨
+- [x] 이미지는 디폴트 이미지, 닉네임과 좋아요 수는 임의값으로 프론트엔드에서 처리
+- [x] 베스트 게시글: 최신순 3개를 따로 요청
+- [x] 게시글을 누르면 상세 페이지로 이동
+
+**게시글 등록 & 수정 페이지**
+
+- [x] 피그마와 같은 placeholder
+- [x] 모든 입력칸에 값을 입력하면 '등록' 버튼 활성화
+- [x] 게시글 등록 (`POST /articles`) 후 상세 페이지로 이동
+- [x] 게시글 수정 (`PATCH /articles/:id`), 화면은 등록 페이지와 같은 폼 사용
+
+**게시글 상세 페이지**
+
+- [x] 게시글 상세 조회 (`GET /articles/:id`)
+- [x] 게시글 삭제 (`DELETE /articles/:id`)
+- [x] 댓글을 입력하면 '등록' 버튼 활성화
+- [x] 댓글 등록 (`POST`)·수정 (`PATCH`)·삭제 (`DELETE`)
+
+### 심화 요구사항
+
+- [x] 디자인 시안에 맞춘 반응형 (PC 1200px 이상 · 태블릿 744px 이상 · 모바일)
+  - 베스트 게시글 수: PC 3개 · 태블릿 2개 · 모바일 1개
+- [ ] (생략 가능) 지금까지 만든 React 코드를 Next.js로 옮기기
+
+### 추가로 한 것
+
+- 삭제하기 전에 한 번 더 확인
+- 없는 게시글(`/community/9999`), 없는 주소, 백엔드에 연결하지 못했을 때 안내 화면 표시
+- 등록·수정·삭제에 실패하면 안내 문구를 보여 주고, 입력한 내용은 그대로 유지
+- 댓글이 없을 때, 검색 결과가 없을 때 안내 문구 표시
+- 댓글 작성 시간을 "방금 전", "1시간 전"처럼 지난 시간으로 표시
+
+## 멘토님 피드백 반영 (미션 5)
+
+미션 5 [프론트엔드 PR #66](https://github.com/codeit-sprint-fullstack/17-sprint-mission-fe/pull/66)에서 멘토님께서 남겨 주신 리뷰를 게시글 등록·수정 폼에 반영했습니다.
+
+| 피드백                                       | 반영 내용                                                                                             |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 필수 값이 비어 있을 때도 에러 문구 보여 주기 | "제목을 입력해주세요", "내용을 입력해주세요" 표시. 빈 값 확인도 에러 계산에 합쳐 `isValid`가 단순해짐 |
+| 에러가 없을 때는 `""` 대신 `null`            | `useArticleValidation`의 에러 값을 `null`로 통일                                                      |
+| `handleBlur`를 `markTouched`로               | 하는 일이 드러나는 이름으로 변경                                                                      |
+| 라벨·입력칸·에러 문구를 공통 컴포넌트로      | `FormField` 컴포넌트로 분리해 제목과 내용 입력칸에 함께 사용                                          |
+
+## 폴더 구조
+
+```
+├─ app                      # 폴더 이름이 주소가 됨
+│  ├─ layout.jsx            # 모든 페이지 공통 틀 (헤더 + 페이지 내용 + 푸터)
+│  ├─ page.jsx              # / → /community로 이동
+│  ├─ not-found.jsx         # 없는 주소일 때
+│  ├─ globals.css           # 페이지 공통 스타일
+│  └─ community
+│     ├─ page.jsx           # 자유게시판 목록
+│     ├─ error.jsx          # 데이터를 불러오지 못했을 때
+│     ├─ new/page.jsx       # 게시글 등록
+│     └─ [id]
+│        ├─ page.jsx        # 게시글 상세
+│        ├─ not-found.jsx   # 없는 게시글일 때
+│        └─ edit/page.jsx   # 게시글 수정
+├─ components
+│  ├─ Header / Footer
+│  ├─ BestArticles          # 베스트 게시글 (최신 3개)
+│  ├─ BestArticleItem       # 베스트 게시글 카드 한 개
+│  ├─ AllArticles           # 게시글 목록 (검색 + 정렬 + 목록)
+│  ├─ ArticleItem           # 목록의 게시글 한 개
+│  ├─ SearchForm            # 검색창
+│  ├─ SortDropdown          # 정렬 메뉴
+│  ├─ ArticleDetail         # 게시글 상세 내용
+│  ├─ ArticleMenu           # 게시글 수정·삭제 메뉴
+│  ├─ ArticleForm           # 게시글 등록·수정 폼
+│  ├─ FormField             # 라벨 + 입력칸 + 에러 문구
+│  ├─ Comments              # 댓글 영역 (입력창 + 목록)
+│  ├─ CommentForm           # 댓글 등록 폼
+│  ├─ CommentItem           # 댓글 한 개 (수정·삭제)
+│  ├─ KebabMenu             # 점 3개 메뉴 (게시글·댓글 공통)
+│  └─ BackToListLink        # 목록으로 돌아가기 버튼
+├─ hooks
+│  ├─ useArticleValidation.js # 게시글 입력값 유효성 검사
+│  ├─ useDropdown.js        # 메뉴 열고 닫기 (정렬·점 3개 메뉴 공통)
+│  └─ useUpdateQuery.js     # 주소의 검색어·정렬 바꾸기
+├─ lib
+│  └─ api.js                # 게시글·댓글 API 요청
+├─ constants
+│  └─ article.js            # 정렬 값, 목록 개수
+├─ utils
+│  ├─ article.js            # 닉네임·좋아요 수 만들기
+│  └─ formatDate.js         # 날짜, 지난 시간 표시
+├─ styles
+│  ├─ reset.css             # 브라우저 기본 스타일 초기화
+│  └─ tokens.css            # Figma 색·글꼴·크기 값
+└─ public                   # 아이콘, 이미지, 로고 글꼴
+```
+
+## 구현하면서 신경 쓴 점
+
+- **조회는 서버에서, 입력은 브라우저에서:** 게시글과 댓글 조회는 서버 컴포넌트에서 `await`로 가져와 완성된 화면을 보냅니다. 입력이나 클릭이 필요한 컴포넌트에만 `"use client"`를 붙였습니다.
+- **검색과 정렬은 주소에:** 검색어와 정렬을 `useState`에만 두지 않고 주소에 담아서, 새로고침하거나 링크를 공유해도 같은 결과가 나오고 뒤로 가기도 자연스럽습니다.
+- **바뀐 데이터는 바로 반영:** 댓글을 등록·수정·삭제하면 `router.refresh()`로 서버에서 다시 조회합니다. 수정할 때는 새 내용이 도착하는 순간 입력창을 닫아서 이전 내용이 잠깐 보이지 않게 했습니다. 게시글을 수정·삭제한 뒤 뒤로 가기를 눌러도 예전 내용이 남지 않습니다.
+- **임의값도 항상 같게:** 닉네임과 좋아요 수를 `Math.random()` 대신 게시글 `id`로 계산해서, 같은 글은 목록과 상세 어디서나 같은 값이 나옵니다.
+- **등록과 수정은 폼 하나로:** `ArticleForm`에 게시글을 넘기면 수정, 넘기지 않으면 등록으로 동작합니다.
+- **반복되는 동작은 훅으로:** 메뉴를 열고 닫고 바깥을 누르면 닫는 코드를 `useDropdown`으로 빼서 정렬 메뉴와 점 3개 메뉴가 함께 씁니다.
+- **두 번 등록 방지:** 요청하는 동안 등록 버튼을 막아서 여러 번 눌러도 게시글이 하나만 만들어집니다.
+- **베스트 게시글 수는 CSS로:** 화면 크기에 따라 개수가 달라지지만, 서버에서는 화면 크기를 알 수 없어서 3개를 모두 받고 CSS로 숨깁니다. 화면을 처음 열 때 개수가 바뀌며 깜빡이지 않습니다.
+- **댓글은 모두 표시:** 댓글 API가 한 번에 최대 50개를 주는 cursor 방식이라, `nextCursor`가 없을 때까지 이어서 조회합니다.
+- **날짜는 한국 시간으로:** 서버의 시간대와 상관없이 `Asia/Seoul` 기준으로 표시합니다.
+
+## 이번 범위에 포함하지 않은 것
+
+- 게시글 페이지 번호: 시안에 없어서 최신 게시글 50개까지 보여 줍니다. 그보다 오래된 글은 검색으로 찾을 수 있습니다.
+- 회원가입·로그인, 중고마켓: 메뉴와 버튼의 링크만 있고 페이지는 아직 없습니다.
+- 좋아요 누르기, 이미지 업로드
+- 배포 (로컬 백엔드와 PostgreSQL에서 실행)
