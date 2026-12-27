@@ -6,6 +6,11 @@
   padding-bottom: 0.9375rem;
   border-bottom: 1px solid var(--gray-200);
 }
+.article-detail-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
 .article-detail-title {
   overflow-wrap: anywhere;
   font-size: 1.25rem;

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ArticleMenu from "@/components/ArticleMenu";
 import { getLikeCount, getNickname } from "@/utils/article";
 import { formatDate } from "@/utils/formatDate";
 import "./ArticleDetail.css";
@@ -10,7 +11,10 @@ function ArticleDetail({ article }) {
   return (
     <article>
       <header className="article-detail-header">
-        <h1 className="article-detail-title">{title}</h1>
+        <div className="article-detail-top">
+          <h1 className="article-detail-title">{title}</h1>
+          <ArticleMenu articleId={id} />
+        </div>
         <div className="article-detail-info">
           <Image
             src="/images/icons/ic_profile.svg"
