@@ -34,6 +34,7 @@ async function Comments({ articleId }) {
           {comments.map((comment) => (
             <CommentItem
               key={comment.id}
+              articleId={articleId}
               comment={comment}
               timeAgo={formatTimeAgo(comment.createdAt)}
             />
